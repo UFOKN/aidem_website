@@ -82,7 +82,6 @@
     @apply grid-area-text z-10 flex justify-center -mb-23;
 
     &.open {
-      /* @apply bottom-0 mb-20; */
       @apply hidden;
     }
   }

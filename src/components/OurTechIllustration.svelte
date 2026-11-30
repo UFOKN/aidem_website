@@ -87,7 +87,6 @@
   xmlns="http://www.w3.org/2000/svg"
   class={`phase-${index + 1} ${open ? "active" : "paused"}`}
 >
-  <!-- Spokes -->
   <g id="spokes">
     {#each hubs as hub}
       {#each hub.lineTo as targetIndex}
@@ -98,35 +97,30 @@
     {/each}
   </g>
 
-  <!-- Flood Forecast Network -->
   <g class="flood-forecast">
     {#each hubs as hub}
       <path d="M{hub.x} {hub.y} L{floodForecastNode.x} {floodForecastNode.y}" />
     {/each}
   </g>
 
-  <!-- Hub circles -->
   <g class="hubs">
     {#each hubs as hub}
       <circle cx={hub.x} cy={hub.y} r="6" />
     {/each}
   </g>
 
-  <!-- Hubs -->
   <g class="hubs">
     {#each hubs as hub}
       <rect x={hub.x - 10} y={hub.y - 10} width="20" height="20" />
     {/each}
   </g>
 
-  <!-- Labels -->
   <g id="labels">
     {#each hubs as hub}
       <text x={hub.x} y={hub.y}>{hub.label}</text>
     {/each}
   </g>
 
-  <!-- Hub haloes -->
   <g id="haloes">
     {#each hubs as hub}
       <circle
@@ -138,7 +132,6 @@
     {/each}
   </g>
 
-  <!-- Cascades -->
   <g id="cascades">
     {#each cascades as cascade, index}
       <path
@@ -148,9 +141,7 @@
     {/each}
   </g>
 
-  <!-- Flood Forecast Label -->
   <g class="flood-forecast">
-    <!-- <circle cx={floodForecastNode.x} cy={floodForecastNode.y} r="20" /> -->
     <rect
       x={floodForecastNode.x - 74}
       y={floodForecastNode.y - 21}
@@ -220,7 +211,6 @@
     stroke-dashoffset: 1000;
     stroke: transparent;
     stroke-linecap: round;
-    /* stroke-miterlimit: 0; */
     stroke-linejoin: round;
     animation: 1.5s ease-in-out infinite forwards draw-line-fade;
     mix-blend-mode: color-dodge;
