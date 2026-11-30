@@ -75,32 +75,32 @@ const {
 
   picture {
     @apply md:max-w-[60%] self-end;
+  // This script follows its own wrapper in the markup
+  const el = document.currentScript.previousElementSibling;
+  const cta = el.querySelector(".cta");
   }
 </style>
 
 <script define:vars={{ prevSibling, nextSibling }}>
   const maxOverlap = 80;
   // Creates the overlay effect with the previous and next siblings
-  const elements = document.querySelectorAll(".cta-wrapper");
   function updateMargin() {
-    elements.forEach((el) => {
-      const cta = el.querySelector(".cta");
-      const prevElem = document.querySelector(prevSibling);
-      const nextElem = document.querySelector(nextSibling);
-      const ctaOffset = cta.offsetHeight / 2;
-      const exceedingMax = Math.max(ctaOffset - maxOverlap, 0);
-      el.style.marginTop = `${exceedingMax}px`;
-      el.style.marginBottom = `${exceedingMax * -1}px`;
-      // Not necessary to extend the previous element if it is an image
-      if (prevElem.tagName !== "IMG") {
-        // Keep the section's own bottom padding and add the overlap to it
-        prevElem.dataset.basePadding ??=
-          getComputedStyle(prevElem).paddingBottom;
-        const basePadding = parseFloat(prevElem.dataset.basePadding) || 0;
-        prevElem.style.paddingBottom = `${basePadding + ctaOffset - exceedingMax}px`;
-      }
-      nextElem.style.paddingTop = `${ctaOffset + exceedingMax}px`;
-    });
+    const prevElem = document.querySelector(prevSibling);
+    const nextElem = document.querySelector(nextSibling);
+    const ctaOffset = cta.offsetHeight / 2;
+    const exceedingMax = Math.max(ctaOffset - maxOverlap, 0);
+    el.style.marginTop = `${exceedingMax}px`;
+    el.style.marginBottom = `${exceedingMax * -1}px`;
+    // Not necessary to extend the previous element if it is an image
+    if (prevElem.tagName !== "IMG") {
+      // Keep the section's own bottom padding and add the overlap to it
+      prevElem.dataset.basePadding ??= getComputedStyle(prevElem).paddingBottom;
+      const basePadding = parseFloat(prevElem.dataset.basePadding) || 0;
+      prevElem.style.paddingBottom = `${basePadding + ctaOffset - exceedingMax}px`;
+    }
+    // Images and fonts that load later change the height
+    new ResizeObserver(updateMargin).observe(cta);
+    nextElem.style.paddingTop = `${ctaOffset + exceedingMax}px`;
   }
   window.addEventListener("DOMContentLoaded", () => {
     updateMargin();

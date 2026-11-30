@@ -42,68 +42,32 @@ import MenuMobile from "./MenuMobile.astro";
 </style>
 
 <script>
-  const menuItems = document.querySelectorAll<HTMLElement>(".submenu");
-  let expandedItem: HTMLElement | null = null;
+  const item = document.querySelector<HTMLElement>(".submenu");
+  const button = item?.querySelector("button");
+  const subMenu = item?.querySelector("ul");
 
-  const toggleSubMenu = (item: HTMLElement, open: boolean, focus = true) => {
-    const subMenu = item.querySelector("ul");
-    const button = item.querySelector("button");
-    if (!subMenu || !button) return;
-    expandedItem = open ? item : null;
-
-    subMenu.setAttribute("aria-hidden", String(!open));
-    button.setAttribute("aria-expanded", String(open));
-    item.dataset.expanded = String(open);
-    if (!focus) return;
-    if (open) {
-      subMenu.querySelector("a")?.focus();
-    } else {
-      button.focus();
-    }
-  };
-
-  menuItems.forEach((item) => {
-    const button = item.querySelector("button");
-    if (!button) return;
+  if (item && button && subMenu) {
+    const isOpen = () => button.getAttribute("aria-expanded") === "true";
+    const setOpen = (open: boolean) => {
+      subMenu.setAttribute("aria-hidden", String(!open));
+      button.setAttribute("aria-expanded", String(open));
+      item.dataset.expanded = String(open);
+    };
 
     button.addEventListener("click", () => {
-      toggleSubMenu(item, button.ariaExpanded === "false");
+      setOpen(!isOpen());
+      if (isOpen()) subMenu.querySelector("a")?.focus();
     });
 
-    item.addEventListener("mouseenter", () => toggleSubMenu(item, true, false));
-
-    item.addEventListener("mouseleave", () =>
-      toggleSubMenu(item, false, false),
-    );
-
-    button.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        toggleSubMenu(item, button.ariaExpanded === "false");
-      }
+    item.addEventListener("focusout", ({ relatedTarget }) => {
+      if (relatedTarget && !item.contains(relatedTarget as Node))
+        setOpen(false);
     });
-  });
-  document.addEventListener("keydown", (event) => {
-    if (!expandedItem) return;
-    if (event.key == "Escape") {
-      return toggleSubMenu(expandedItem, false);
-    }
-    if (event.key === "Tab") {
-      const subMenu = expandedItem.querySelector("ul");
-      const focusedElement = expandedItem.querySelector(":focus");
-      const firstFocusableElement = expandedItem.querySelector("a");
-      const lastFocusableElement =
-        subMenu?.lastElementChild?.querySelector("a");
 
-      if (!event.shiftKey && focusedElement === lastFocusableElement) {
-        toggleSubMenu(expandedItem, false);
-        return;
-      }
-
-      if (event.shiftKey && focusedElement === firstFocusableElement) {
-        toggleSubMenu(expandedItem, false);
-        return;
-      }
-    }
-  });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !isOpen()) return;
+      setOpen(false);
+      button.focus();
+    });
+  }
 </script>
