@@ -6,13 +6,17 @@ import FloodRiskImage from "../assets/content-images/flood-risk-card.jpg";
 import Navigation from "../components/Navigation.astro";
 import CallToAction from "../components/CallToAction.astro";
 import Footer from "../components/Footer.astro";
-import { SITE_NAME, url } from "../site";
+import { SITE_NAME, TAGLINE, url } from "../site";
 import "../styles/global.css";
 
 const {
   title,
   description,
   ogImage = FloodRiskImage,
+  ogImageAlt = `${SITE_NAME}: ${title}`,
+  // schema.org type of the page, and people to list as project members
+  pageType = "WebPage",
+  members = [],
   // Closing call to action above the footer; pass the selector of the
   // section before it (used for the overlap effect).
   callToActionAfter = null,
@@ -21,14 +25,64 @@ const {
   callToActionHref = "/contact",
 } = Astro.props;
 
-const ogImageUrl = new URL(
-  (await getImage({ src: ogImage, format: "png", width: 1200 })).src,
-  Astro.url,
-).href;
+const ogImageData = await getImage({
+  src: ogImage,
+  format: "png",
+  width: 1200,
+});
+const ogImageUrl = new URL(ogImageData.src, Astro.url).href;
+
+const fullTitle = `${title} | ${SITE_NAME}`;
+const siteUrl = new URL(url("/"), Astro.site).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const projectId = `${siteUrl}#project`;
+const websiteId = `${siteUrl}#website`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Project",
+      "@id": projectId,
+      name: SITE_NAME,
+      alternateName: TAGLINE,
+      url: siteUrl,
+      funder: [
+        { "@type": "Organization", name: "Google.org" },
+        { "@type": "Organization", name: "National Science Foundation" },
+      ],
+      ...(members.length && {
+        member: members.map(
+          ({ name, role }: { name: string; role: string }) => ({
+            "@type": "Person",
+            name,
+            jobTitle: role,
+          }),
+        ),
+      }),
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: SITE_NAME,
+      url: siteUrl,
+      publisher: { "@id": projectId },
+    },
+    {
+      "@type": pageType,
+      "@id": pageUrl,
+      url: pageUrl,
+      name: fullTitle,
+      description,
+      isPartOf: { "@id": websiteId },
+      about: { "@id": projectId },
+    },
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="en" transition:animate="initial">
+<html lang="en">
   <Head>
     <SEO
       title={title}
@@ -37,11 +91,29 @@ const ogImageUrl = new URL(
       description={description}
       openGraph={{
         basic: {
-          title: `${title} | ${SITE_NAME}`,
+          title: fullTitle,
           type: "website",
           image: ogImageUrl,
         },
+        optional: { description, siteName: SITE_NAME },
+        image: {
+          alt: ogImageAlt,
+          width: Number(ogImageData.attributes.width),
+          height: Number(ogImageData.attributes.height),
+        },
       }}
+      twitter={{
+        card: "summary_large_image",
+        title: fullTitle,
+        description,
+        image: ogImageUrl,
+        imageAlt: ogImageAlt,
+      }}
+    />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
     />
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
     <slot name="head" />

@@ -3,10 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import HomepageHeader from "../components/HomepageHeader.astro";
 import TryTheDemo from "../components/TryTheDemo.astro";
 import Cards from "../components/Cards.astro";
-import { SITE_NAME, TAGLINE } from "../site";
-
-const statement =
-  "We develop and scale an agentic AI decision support system for flood-triggered compound hazard mitigation.";
+import { TAGLINE } from "../site";
 
 const outcomes = [
   {
@@ -53,19 +50,6 @@ const capabilities = [
       "Deployable across jurisdictions and hazard types, from a local emergency operations center to regional multi-agency coordination.",
   },
 ];
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Project",
-  name: SITE_NAME,
-  alternateName: TAGLINE,
-  url: Astro.site?.href,
-  description: statement,
-  funder: [
-    { "@type": "Organization", name: "Google.org" },
-    { "@type": "Organization", name: "National Science Foundation" },
-  ],
-};
 ---
 
 <Layout
@@ -75,13 +59,6 @@ const jsonLd = {
   callToActionText="Help us shape AidEM: pilot it with your organization or join the team"
   callToActionLabel="Get in touch"
 >
-  <Fragment slot="head">
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify(jsonLd)}
-    />
-  </Fragment>
   <HomepageHeader
     title={TAGLINE}
     text="We transform government response from reactive and siloed to proactive and collaborative."
