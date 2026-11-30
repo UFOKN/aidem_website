@@ -1,0 +1,57 @@
+---
+import Section from "./Section.astro";
+
+interface Props {
+  title: string;
+  id: string;
+  items: { title: string; description: string }[];
+  intro?: string;
+  class?: string;
+  cardClass?: string;
+}
+
+const {
+  title,
+  id,
+  items,
+  intro,
+  class: className,
+  cardClass = "bg-white",
+} = Astro.props;
+---
+
+<Section title={title} id={id} style={className}>
+  {intro && <p class="intro">{intro}</p>}
+  <ul>
+    {items.map((item) => (
+      <li class={cardClass}>
+        <h4>{item.title}</h4>
+        <p>{item.description}</p>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  @reference "../styles/global.css";
+
+  .intro {
+    @apply grid-area-text text-lg leading-[1.4] -mt-4;
+  }
+
+  ul {
+    @apply grid-area-main grid grid-cols-1 md:grid-cols-2 gap-10;
+  }
+
+  li {
+    @apply p-5 md:p-10 flex flex-col gap-2.5;
+  }
+
+  h4 {
+    @apply text-lg md:text-[1.375rem] leading-[1.2];
+  }
+
+  li p {
+    @apply text-[1.0625rem] leading-[1.3] opacity-70;
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 import { url } from "../site";
-import Wordmark from "./Wordmark.astro";
+import Logo from "./Logo.astro";
 import BarsIcon from "../assets/icons/bars.svg";
 ---
 
@@ -11,7 +11,7 @@ import BarsIcon from "../assets/icons/bars.svg";
     </button>
     <ul>
       <li>
-        <Wordmark class="text-black" />
+        <Logo class="text-black" />
       </li>
       <li class="mt-5">
         <a href={url("/")}>Homepage</a>
@@ -32,7 +32,6 @@ import BarsIcon from "../assets/icons/bars.svg";
   #menu-ul {
     @apply z-13 absolute left-0 top-0 w-full flex justify-end pointer-events-none;
 
-    /* Background behind expanded menu */
     &:has(li[data-expanded="true"]) {
       &::before {
         @apply content-[""] fixed bg-black/60 top-0 left-0 right-0 h-[100dvh];
@@ -51,12 +50,10 @@ import BarsIcon from "../assets/icons/bars.svg";
   .submenu {
     @apply pointer-events-auto px-6 py-2 pt-6;
 
-    /* Hide sub menu by default */
     &[data-expanded="false"] > ul {
       @apply !hidden;
     }
 
-    /* Submenu styles */
     & > ul {
       @apply z-13 fixed left-0 top-0 w-[100vw] bg-white flex flex-col gap-8 px-6 pt-7 pb-10;
     }

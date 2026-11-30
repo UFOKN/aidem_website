@@ -2,7 +2,7 @@
 
 AidEM is a research project building AI agents that predict how flood damage cascades across critical infrastructure such as power, water and transportation. U.S. Army Corps of Engineers (USACE) staff and emergency managers can ask questions in plain language and get impact timelines, failure sequences, risk assessments and mitigation options. This website introduces the project, presents the team and links to the prototype.
 
-The site started as a copy of the data2action.tech site and keeps its design. Pages: home (`index.astro`), about (`about.astro`, with the team) and contact. The designs live in the AidEM Figma file on the "Website" page. The code follows the "(v2 suggestions)" frames; older frames there are out of date. Images and the "Our Technology" section are still data2action's, and the AidEM wordmark is a text placeholder (`Wordmark.astro`).
+The site started as a copy of the data2action.tech site and keeps its design. Pages: home (`index.astro`), about (`about.astro`, with the team) and contact. The designs live in the AidEM Figma file on the "Website" page. The code follows the "(v2 suggestions)" frames; older frames there are out of date. Images and the "Our Technology" section are still data2action's.
 
 ## Commands
 
@@ -49,6 +49,7 @@ script/             Shell scripts for install, dev, build, preview, lint, format
 
 ## Conventions
 
+- Comment only what the code doesn't make obvious. Never mention Figma frames or put links in comments; they go stale.
 - Stack: Astro 7 (static output), Svelte 5, Tailwind CSS 4 through `@tailwindcss/vite`. There is no `tailwind.config.js`; theme tokens and custom utilities (`grid-area-*`, `text-preset-xl`, `dot-grid`) are defined in `src/styles/global.css` with `@theme` and `@utility`.
 - Every page wraps its content in `Layout` and passes `title` and `description`. Optional props: `ogImage` (an imported image for social sharing) and `callToActionAfter` (selector of the last section; adds the black call-to-action bar above the footer). `callToActionText`, `callToActionLabel` and `callToActionHref` set its text and button.
 - Page layout uses named grid areas: `Section` spans `grid-area-full` with a subgrid, and content inside it uses `grid-area-main` or `grid-area-text`.

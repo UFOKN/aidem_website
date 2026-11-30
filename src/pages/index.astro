@@ -2,12 +2,57 @@
 import Layout from "../layouts/Layout.astro";
 import HomepageHeader from "../components/HomepageHeader.astro";
 import TryTheDemo from "../components/TryTheDemo.astro";
-import Delivers from "../components/Delivers.astro";
-import Capabilities from "../components/Capabilities.astro";
+import Cards from "../components/Cards.astro";
 import { SITE_NAME, TAGLINE } from "../site";
 
 const statement =
   "We develop and scale an agentic AI decision support system for flood-triggered compound hazard mitigation.";
+
+const outcomes = [
+  {
+    title: "Proactive Decision Support",
+    description:
+      "Plain-language queries return impact timelines, infrastructure failure sequences and risk assessments before a disaster strikes.",
+  },
+  {
+    title: "Cascading Failure Analysis",
+    description:
+      "Anticipate primary, secondary and tertiary failures as flooding propagates across power, water, transportation and communication systems.",
+  },
+  {
+    title: "Life Safety and Evacuation",
+    description:
+      "Clear information on flood extent and impacts to support evacuation decisions and reduce the potential for loss of life before, during and after an event.",
+  },
+  {
+    title: "Resource Optimization",
+    description:
+      "Quantify populations at risk, so agencies can direct response and recovery resources where they are needed most.",
+  },
+];
+
+const capabilities = [
+  {
+    title: "Physics-based models simulate flooding",
+    description:
+      "Physics-based models simulate the hazard chains a flood initiates, including landslides, infrastructure failure and contamination spread.",
+  },
+  {
+    title: "Cascading Failure Analysis",
+    description:
+      "Advanced data science techniques compute chains of cascading failures triggered by flooding.",
+  },
+  {
+    title: "Agentic AI Decision Support",
+    description:
+      "AI agents synthesize data from multiple sources, streamline and accelerate information and work flows for government agencies and emergency managers.",
+  },
+  {
+    title: "Scalable Emergency Response",
+    description:
+      "Deployable across jurisdictions and hazard types, from a local emergency operations center to regional multi-agency coordination.",
+  },
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -42,6 +87,18 @@ const jsonLd = {
     text="We transform government response from reactive and siloed to proactive and collaborative."
   />
   <TryTheDemo />
-  <Delivers />
-  <Capabilities />
+  <Cards
+    title="What AidEM delivers"
+    id="delivers"
+    intro="Floods are becoming more frequent and many U.S. dams are aging. When one fails, the damage spreads: a flooded substation cuts power to a water plant which impacts a hospital far outside the flood zone. AidEM helps agencies see these cascading failure chains before they happen and plan for mitigation."
+    items={outcomes}
+    class="spacer-top"
+    cardClass="bg-[#E4E9EE]"
+  />
+  <Cards
+    title="System capabilities"
+    id="capabilities"
+    items={capabilities}
+    class="bg-[#E6EBF0] dot-grid [--dot-grid-color:#C4C8CC]"
+  />
 </Layout>

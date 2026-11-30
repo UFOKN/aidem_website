@@ -1,6 +1,6 @@
 ---
 import { url } from "../site";
-import Wordmark from "./Wordmark.astro";
+import Logo from "./Logo.astro";
 import MenuDesktop from "./MenuDesktop.astro";
 import MenuMobile from "./MenuMobile.astro";
 ---
@@ -9,7 +9,7 @@ import MenuMobile from "./MenuMobile.astro";
   <nav>
     <h1>
       <a href={url("/")} id="logo" aria-label="AidEM Homepage">
-        <Wordmark class="text-black max-md:mt-2" />
+        <Logo class="text-black max-md:mt-2" />
       </a>
     </h1>
     <div class="hidden md:contents">
@@ -54,12 +54,11 @@ import MenuMobile from "./MenuMobile.astro";
     subMenu.setAttribute("aria-hidden", String(!open));
     button.setAttribute("aria-expanded", String(open));
     item.dataset.expanded = String(open);
-    // expand
     if (!focus) return;
     if (open) {
-      subMenu.querySelector("a")?.focus(); // Focus on the first link in the submenu
+      subMenu.querySelector("a")?.focus();
     } else {
-      button.focus(); // Focus back on the button
+      button.focus();
     }
   };
 
@@ -77,26 +76,12 @@ import MenuMobile from "./MenuMobile.astro";
       toggleSubMenu(item, false, false),
     );
 
-    // Handling keyboard navigation
     button.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
-        // Space or Enter key
-        event.preventDefault(); // Prevent the default action to stop scrolling when pressing Space
+        event.preventDefault();
         toggleSubMenu(item, button.ariaExpanded === "false");
       }
     });
-
-    // Handling tab key inside submenu to loop back to the button
-    // const subMenuLinks = item.querySelectorAll("ul a");
-    // if (subMenuLinks.length) {
-    //   const lastLink = subMenuLinks[subMenuLinks.length - 1];
-    //   lastLink.addEventListener("keydown", (event) => {
-    //     if (event.key === "Tab" && !event.shiftKey) {
-    //       event.preventDefault();
-    //       button.focus(); // Move focus back to the button
-    //     }
-    //   });
-    // }
   });
   document.addEventListener("keydown", (event) => {
     if (!expandedItem) return;

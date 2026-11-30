@@ -8,7 +8,7 @@ import EricPortrait from "../assets/content-images/team/eric-welch.jpg";
 import IlyaPortrait from "../assets/content-images/team/ilya-zaslavsky.jpg";
 import JordanPortrait from "../assets/content-images/team/jordan-mcmaster.jpg";
 
-// Leads have portraits (from aid-em.org); other members are listed below them
+// Leads have portraits; other members are listed below them
 const leads = [
   {
     name: "Lilit Yeghiazarian",
@@ -22,35 +22,53 @@ const leads = [
   },
   {
     name: "Ilya Zaslavsky",
-    role: "Director, Spatial Information Systems Lab, University of California San Diego",
+    role: "Technical Lead, San Diego Supercomputer Center, University of California San Diego",
     portrait: IlyaPortrait,
   },
   {
     name: "Jordan McMaster",
-    role: "Economist / Consequences Specialist, US Army Corps of Engineers",
+    role: "Economist and Consequences Specialist, US Army Corps of Engineers",
     portrait: JordanPortrait,
   },
 ];
 const members = [
-  "Adam Shepherd",
-  "Susie [last name]",
-  "Sadegh [last name]",
-  "Kai [last name]",
-  "Johnny [last name]",
-  "Philipp Schmitt",
+  {
+    name: "Susie Byrd",
+    role: "Economics and Life Risk National Technical Specialist, US Army Corps of Engineers",
+  },
+  {
+    name: "Adam Shepherd",
+    role: "Project Manager, Knowledge Engineer, Harbor Light Technologies",
+  },
+  {
+    name: "Kai Lin",
+    role: "Developer, San Diego Supercomputer Center, University of California San Diego",
+  },
+  {
+    name: "Johnny Lei",
+    role: "Developer, San Diego Supercomputer Center, University of California San Diego",
+  },
+  {
+    name: "Philipp Schmitt",
+    role: "UI/UX Designer",
+  },
+  {
+    name: "Sadegh Riasi",
+    role: "Project Support, University of Cincinnati",
+  },
 ];
 ---
 
 <Layout
   title="About"
-  description="We're a multidisciplinary team of researchers, engineers, computer scientists and emergency management experts bringing decades of experience to AI-supported disaster mitigation."
+  description="We're a multidisciplinary team of engineers, computer scientists, economists, consequence specialists and emergency management experts bringing decades of experience to AI-supported disaster mitigation."
 >
   <PageHeader title="About" />
   <div id="blockquote">
     <p>
-      We’re a multidisciplinary team of researchers, engineers, computer
-      scientists and emergency management experts, bringing decades of
-      experience to AI-supported disaster mitigation.
+      We’re a multidisciplinary team of engineers, computer scientists,
+      economists, consequence specialists and emergency management experts,
+      bringing decades of experience to AI-supported disaster mitigation.
     </p>
   </div>
   <section id="mission">
@@ -96,17 +114,20 @@ const members = [
       ))}
     </ul>
     <ul class="others">
-      {members.map((name) => (
-        <li>{name}</li>
+      {members.map((person) => (
+        <li>
+          <strong>{person.name}</strong>
+          <span>{person.role}</span>
+        </li>
       ))}
     </ul>
   </section>
   <section id="funding">
     <h3>Funding</h3>
     <p>
-      AidEM is a nonprofit organization at the University of Cincinnati Research
-      Institute. We are supported by Google.org and the National Science
-      Foundation’s Convergence Accelerator and Proto-OKN programs.
+      AidEM is housed at the University of Cincinnati Research Institute. We are
+      supported by Google.org and the National Science Foundation’s Convergence
+      Accelerator and Proto-OKN programs.
     </p>
   </section>
   <OurTechnology client:visible />
@@ -154,10 +175,14 @@ const members = [
 
   /* Other members: two columns under a rule, lighter than the leads */
   ul.others {
-    @apply md:col-start-2 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 sm:grid-flow-col gap-x-10 gap-y-2 border-t border-black/15 pt-[58px] mt-11;
+    @apply md:col-start-2 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 border-t border-black/15 pt-[58px] mt-11;
 
     li {
       @apply opacity-80 text-[1.0625rem] leading-[1.4];
+    }
+
+    li span {
+      @apply text-base;
     }
   }
 

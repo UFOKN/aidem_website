@@ -6,7 +6,7 @@ import FloodRiskImage from "../assets/content-images/flood-risk-card.jpg";
 import Navigation from "../components/Navigation.astro";
 import CallToAction from "../components/CallToAction.astro";
 import Footer from "../components/Footer.astro";
-import { SITE_NAME } from "../site";
+import { SITE_NAME, url } from "../site";
 import "../styles/global.css";
 
 const {
@@ -21,7 +21,6 @@ const {
   callToActionHref = "/contact",
 } = Astro.props;
 
-// Generate absolute image URL for Open Graph meta tag (shown when sharing on social media)
 const ogImageUrl = new URL(
   (await getImage({ src: ogImage, format: "png", width: 1200 })).src,
   Astro.url,
@@ -44,6 +43,7 @@ const ogImageUrl = new URL(
         },
       }}
     />
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
     <slot name="head" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8" />
