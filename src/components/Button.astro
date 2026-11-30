@@ -22,5 +22,10 @@ const attributes = href
   ]}
 >
   {label}
-  {href && <ArrowIcon aria-hidden="true" />}
+  {href && (
+    <ArrowIcon
+      aria-hidden="true"
+      class:list={[variant === "light" && "text-brand opacity-100!"]}
+    />
+  )}
 </Tag>
