@@ -1,12 +1,27 @@
 ---
-import { Picture } from "astro:assets";
+import { getImage } from "astro:assets";
 import bgImage from "../assets/homepage-header-bg.jpg";
+import bgImagePhone from "../assets/homepage-header-bg-phone.jpg";
 import MapCredit from "./MapCredit.astro";
 import HomePageHeaderIllustration from "./HomepageHeaderIllustration.astro";
 import HomepageHeaderIllustrationLabel from "./HomepageHeaderIllustrationLabel.astro";
 import HomepageHeaderIllustrationCircle from "./HomepageHeaderIllustrationCircle.astro";
 
 const { title, text } = Astro.props;
+
+const wideMap = await getImage({
+  src: bgImage,
+  widths: [2340, 4680],
+  format: "webp",
+  quality: "high",
+});
+// The slice of the wide map that phones can see: from 56% to 84% of its width
+const phoneMap = await getImage({
+  src: bgImagePhone,
+  widths: [480, 720, 960, 1310],
+  format: "webp",
+  quality: "high",
+});
 
 const mapElements = [
   {
@@ -63,15 +78,19 @@ const mapElements = [
     </div>
     <div id="image-wrapper">
       <div id="background-image">
-        <Picture
-          src={bgImage}
-          alt="A map of an urban area with flooding near a river. From a power station in the flood zone arrows are pointing to a cell tower, a water treatment facility and a hospital, indicating cascading disruptions caused by flooding even where the water doesnt't reach."
-          layout="constrained"
-          width={2340}
-          height={1200}
-          quality={"high"}
-          priority
-        />
+        <picture>
+          <source
+            media="(max-width: 539.98px)"
+            srcset={phoneMap.srcSet.attribute}
+            sizes="calc(131vw - 52px)"
+          />
+          <source srcset={wideMap.srcSet.attribute} sizes="2340px" />
+          <img
+            src={wideMap.src}
+            alt="A map of an urban area with flooding near a river. From a power station in the flood zone arrows are pointing to a cell tower, a water treatment facility and a hospital, indicating cascading disruptions caused by flooding even where the water doesn't reach."
+            fetchpriority="high"
+          />
+        </picture>
       </div>
 
       <div id="circles">
@@ -124,6 +143,18 @@ const mapElements = [
 
   #background-image {
     @apply w-[468%] h-[240%] ml-[-276%] mt-[-92%] absolute;
+
+    img {
+      @apply w-full h-full;
+    }
+  }
+
+  /* Same map position, with the box narrowed to the cropped slice:
+     width 468% x 0.28, left edge -276% + 468% x 0.56 */
+  @media (width < 540px) {
+    #background-image {
+      @apply w-[131.04%] ml-[-13.92%];
+    }
   }
 
   #svg-image {
