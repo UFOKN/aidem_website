@@ -76,12 +76,8 @@
   section {
     @apply min-h-[50vh] md:w-[50%] text-balance transition-all md:pr-5 flex flex-col gap-8 pb-10 pt-[50vh] md:pt-10 duration-500;
 
-    h4 {
-      @apply text-lg opacity-75;
-    }
-
     p {
-      @apply text-lg md:text-[1.875rem] text-[#e2e7ec];
+      @apply text-lg md:text-xl text-[#e2e7ec];
 
       em {
         @apply not-italic text-white bg-[#273949] px-1 -mx-1;

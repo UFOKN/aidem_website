@@ -6,7 +6,7 @@ import { PROTOTYPE_URL, TAGLINE, url } from "../site";
 <footer>
   <div class="grid-area-text flex flex-col gap-14 mt-[70px] pb-5 lg:flex-row lg:items-start lg:justify-between">
     <div class="flex flex-col items-start gap-5">
-      <Logo class="[--mark:white]" />
+      <Logo class="h-12! [--mark:white]" />
       <span class="text-[#D6E3FF]">{TAGLINE}</span>
     </div>
     <div id="nav">
@@ -32,7 +32,7 @@ import { PROTOTYPE_URL, TAGLINE, url } from "../site";
       </dl>
     </div>
   </div>
-  <p class="grid-area-text text-[#C9DCFF] text-xs py-4 border-t-1 border-[#4b7fe0]">
+  <p class="grid-area-text text-[#D6E3FF] text-sm py-4 border-t-1 border-[#4b7fe0]">
     © 2026 AidEM. All rights reserved.
   </p>
 
@@ -41,7 +41,7 @@ import { PROTOTYPE_URL, TAGLINE, url } from "../site";
 
     footer {
       @apply grid-area-full gap-y-14 grid grid-cols-subgrid content-start text-white;
-      background-color: #1056d7;
+      background-color: var(--color-brand);
     }
 
     #nav {

@@ -7,11 +7,9 @@ import MenuMobile from "./MenuMobile.astro";
 
 <header>
   <nav>
-    <h1>
-      <a href={url("/")} id="logo" aria-label="AidEM Homepage">
-        <Logo class="text-black max-md:mt-2" />
-      </a>
-    </h1>
+    <a href={url("/")} id="logo" aria-label="AidEM Homepage">
+      <Logo class="text-black max-md:mt-2" />
+    </a>
     <div class="hidden md:contents">
       <MenuDesktop />
     </div>
@@ -34,10 +32,6 @@ import MenuMobile from "./MenuMobile.astro";
 
   #logo {
     @apply flex flex-col justify-center hover:scale-102 transition-transform hover:opacity-100 z-11;
-  }
-
-  h1 {
-    display: contents;
   }
 </style>
 

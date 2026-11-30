@@ -57,7 +57,7 @@ const mapElements = [
     x: 75,
     y: 54,
     radius: 600,
-    color: "#0066FF",
+    color: "var(--color-graphic)",
   },
   // Second power station circle
   {
@@ -65,7 +65,7 @@ const mapElements = [
     y: 54,
     delay: 1500,
     radius: 600,
-    color: "#0066FF",
+    color: "var(--color-graphic)",
   },
 ];
 ---
@@ -73,7 +73,7 @@ const mapElements = [
 <section id="header">
   <div id="wrapper">
     <div id="text">
-      <h2>{title}</h2>
+      <h1>{title}</h1>
       {text && <p>{text}</p>}
     </div>
     <div id="image-wrapper">
@@ -126,7 +126,7 @@ const mapElements = [
   @reference "../styles/global.css";
 
   #header {
-    @apply grid-area-full grid-cols-subgrid grid pt-8 md:pt-15 z-2 overflow-clip bg-[#ECEDEE];
+    @apply grid-area-full grid-cols-subgrid grid pt-8 md:pt-15 z-2 overflow-clip bg-panel;
   }
 
   #wrapper {
@@ -173,11 +173,11 @@ const mapElements = [
     opacity: 0.4;
   }
 
-  h2 {
+  h1 {
     @apply max-md:font-[450];
   }
 
   p {
-    @apply text-black text-xl text-balance opacity-70 max-w-[50ch] mt-5;
+    @apply text-muted text-xl text-balance max-w-[50ch] mt-5;
   }
 </style>

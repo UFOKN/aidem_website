@@ -1,6 +1,5 @@
 <script>
   import OurTechScroller from "./OurTechScroller.svelte";
-  import ArrowIcon from "../assets/icons/arrow.svg?raw";
 
   let open = $state(true);
 
@@ -11,7 +10,7 @@
 
 <section id="technology">
   <div id="t-intro">
-    <h3>Our Technology</h3>
+    <h2>Our Technology</h2>
     <p>
       Human and economic losses from flooding are increasing — yet <em
         >we still don’t fully understand the impact of urban flooding</em
@@ -21,9 +20,10 @@
   </div>
 
   <div id="button-wrapper" class={{ open: open }}>
-    <button onclick={toggle}>
+    <button type="button" class="btn bg-white text-black" onclick={toggle}>
       {open ? "Hide" : "Expand"}
       <svg
+        aria-hidden="true"
         width="12"
         height="11"
         viewBox="0 0 12 11"
@@ -50,7 +50,7 @@
   @reference "../styles/global.css";
 
   section {
-    --bg: #151719;
+    --bg: var(--color-surface-dark);
     @apply grid grid-cols-subgrid grid-flow-col grid-area-full bg-[#252627] text-white overflow-hidden relative transition-all gap-y-10 ease-in-out z-1;
 
     &:has(.open) {
@@ -65,7 +65,7 @@
   #t-intro {
     @apply grid-area-text flex flex-col gap-6 mt-20 text-2xl;
 
-    h3 {
+    h2 {
       @apply text-white;
     }
 
@@ -87,11 +87,7 @@
   }
 
   button {
-    @apply text-black bg-white inline-flex flex-row gap-2 uppercase tracking-wide h-10 w-auto whitespace-nowrap justify-center items-center px-3 text-base justify-self-center self-center font-[500] transition-transform hover:scale-103 hover:opacity-90 ease-in-out;
-
-    svg {
-      @apply opacity-50;
-    }
+    @apply justify-self-center self-center;
   }
 
   #scroller-container {
@@ -106,10 +102,5 @@
     &::after {
       @apply content-[""] absolute -mb-3 bottom-0 left-0 right-0 z-9 h-20 bg-gradient-to-b from-[#151719]/0 to-[#151719]/75;
     }
-  }
-
-  #scroller-logo-container {
-    position: sticky;
-    bottom: 0;
   }
 </style>

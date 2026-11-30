@@ -10,7 +10,7 @@ import ContactForm from "../components/ContactForm.astro";
 >
   <section>
     <div>
-      <h2>We’d love to meet you.</h2>
+      <h1>We’d love to meet you.</h1>
       <p>
         Interested in piloting AidEM with your agency, working with us on its
         development, or seeing a demo?
@@ -20,8 +20,8 @@ import ContactForm from "../components/ContactForm.astro";
         <dd>[AidEM email address]</dd>
       </dl>
     </div>
-    <div class="pt-10 md:pt-4 max-md:bg-[#E6EBF0] max-md:dot-grid max-md:[--dot-grid-color:#C4C8CC] max-md:-mb-20 max-md:!pb-20">
-      <h3 class="md:hidden">Send us a message</h3>
+    <div class="pt-10 md:pt-4 max-md:bg-panel max-md:dot-grid max-md:[--dot-grid-color:#C4C8CC] max-md:-mb-20 max-md:!pb-20">
+      <h2 class="md:hidden">Send us a message</h2>
       <ContactForm />
     </div>
   </section>
@@ -43,7 +43,7 @@ import ContactForm from "../components/ContactForm.astro";
   }
 
   dt {
-    @apply text-sm uppercase tracking-wider opacity-65;
+    @apply text-sm uppercase tracking-wider text-muted;
   }
 
   dd {

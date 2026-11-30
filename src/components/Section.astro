@@ -3,7 +3,7 @@ const { style, title, id } = Astro.props;
 ---
 
 <section class={style} id={id}>
-  {title && <h3>{title}</h3>}
+  {title && <h2>{title}</h2>}
   <slot />
 </section>
 
@@ -14,7 +14,7 @@ const { style, title, id } = Astro.props;
     @apply grid grid-cols-subgrid grid-flow-col gap-y-10 grid-area-full py-20;
   }
 
-  section.spacer-top h3 {
+  section.spacer-top h2 {
     @apply mt-18;
   }
 </style>

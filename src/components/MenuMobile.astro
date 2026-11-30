@@ -7,14 +7,14 @@ import BarsIcon from "../assets/icons/bars.svg";
 <ul id="menu-ul">
   <li data-expanded="false" class="submenu">
     <button aria-label="Menu" aria-expanded="false">
-      <BarsIcon />
+      <BarsIcon aria-hidden="true" />
     </button>
     <ul>
       <li>
         <Logo class="text-black" />
       </li>
       <li class="mt-5">
-        <a href={url("/")}>Homepage</a>
+        <a href={url("/")}>Home</a>
       </li>
       <li>
         <a href={url("/about")}>About</a>
@@ -69,9 +69,5 @@ import BarsIcon from "../assets/icons/bars.svg";
     li {
       @apply p-0;
     }
-  }
-
-  .menu-category {
-    @apply block mb-2 uppercase tracking-wider text-[var(--color-text-secondary)];
   }
 </style>

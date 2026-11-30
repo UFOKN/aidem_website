@@ -1,0 +1,26 @@
+---
+import { url } from "../site";
+import ArrowIcon from "../assets/icons/arrow.svg";
+
+// Renders a link when `href` is set, otherwise a submit button
+const { href, label, variant = "light" } = Astro.props;
+const isExternal = href && !href.startsWith("/");
+const Tag = href ? "a" : "button";
+const attributes = href
+  ? {
+      href: isExternal ? href : url(href),
+      target: isExternal ? "_blank" : undefined,
+    }
+  : { type: "submit" as const };
+---
+
+<Tag
+  {...attributes}
+  class:list={[
+    "btn w-full md:w-auto",
+    variant === "dark" ? "bg-surface-dark text-white" : "bg-white text-black",
+  ]}
+>
+  {label}
+  {href && <ArrowIcon aria-hidden="true" />}
+</Tag>

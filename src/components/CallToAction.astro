@@ -1,16 +1,14 @@
 ---
-import ButtonLink from "./ButtonLink.astro";
+import Button from "./Button.astro";
 import { Picture } from "astro:assets";
 
 const {
   prevSibling,
   nextSibling,
   description,
-  text = "Delivering Flood Impact Information to Anyone, Anytime, Anywhere™",
+  text,
   href = "/contact",
   label = "Get in touch",
-  secondaryHref,
-  secondaryLabel,
   image,
   imageAlt = "",
 } = Astro.props;
@@ -23,17 +21,14 @@ const {
       {description && <p class="cta-description">{description}</p>}
       {image && (
         <div class="buttons">
-          <ButtonLink href={href} label={label} />
-          {secondaryLabel && (
-            <ButtonLink href={secondaryHref} label={secondaryLabel} />
-          )}
+          <Button href={href} label={label} />
         </div>
       )}
     </div>
     {image ? (
       <Picture src={image} alt={imageAlt} />
     ) : (
-      <ButtonLink href={href} label={label} />
+      <Button href={href} label={label} />
     )}
   </div>
 </div>
@@ -46,7 +41,7 @@ const {
   }
 
   .cta {
-    @apply grid-area-main flex p-5 md:p-10 gap-5 md:gap-10 bg-black w-full flex-col md:flex-row items-center;
+    @apply grid-area-main flex p-5 md:p-10 gap-5 md:gap-10 bg-surface-dark w-full flex-col md:flex-row items-center;
 
     p {
       @apply text-white text-lg md:text-preset-xl;
@@ -66,23 +61,23 @@ const {
       .buttons {
         @apply mt-auto flex flex-col sm:flex-row gap-3 self-stretch sm:self-start;
       }
-
-      a {
-        @apply ml-0;
-      }
     }
+  }
+
+  .cta > :global(a) {
+    @apply md:ml-auto;
   }
 
   picture {
     @apply md:max-w-[60%] self-end;
-  // This script follows its own wrapper in the markup
-  const el = document.currentScript.previousElementSibling;
-  const cta = el.querySelector(".cta");
   }
 </style>
 
 <script define:vars={{ prevSibling, nextSibling }}>
   const maxOverlap = 80;
+  // This script follows its own wrapper in the markup
+  const el = document.currentScript.previousElementSibling;
+  const cta = el.querySelector(".cta");
   // Creates the overlay effect with the previous and next siblings
   function updateMargin() {
     const prevElem = document.querySelector(prevSibling);
@@ -98,12 +93,12 @@ const {
       const basePadding = parseFloat(prevElem.dataset.basePadding) || 0;
       prevElem.style.paddingBottom = `${basePadding + ctaOffset - exceedingMax}px`;
     }
-    // Images and fonts that load later change the height
-    new ResizeObserver(updateMargin).observe(cta);
     nextElem.style.paddingTop = `${ctaOffset + exceedingMax}px`;
   }
   window.addEventListener("DOMContentLoaded", () => {
     updateMargin();
     window.addEventListener("resize", updateMargin);
+    // Images and fonts that load later change the height
+    new ResizeObserver(updateMargin).observe(cta);
   });
 </script>

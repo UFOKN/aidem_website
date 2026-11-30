@@ -27,14 +27,14 @@ const leads = [
   },
   {
     name: "Jordan McMaster",
-    role: "Economist and Consequences Specialist, US Army Corps of Engineers",
+    role: "Economist and Consequences Specialist, U.S. Army Corps of Engineers",
     portrait: JordanPortrait,
   },
 ];
 const members = [
   {
     name: "Susie Byrd",
-    role: "Economics and Life Risk National Technical Specialist, US Army Corps of Engineers",
+    role: "Economics and Life Risk National Technical Specialist, U.S. Army Corps of Engineers",
   },
   {
     name: "Adam Shepherd",
@@ -74,7 +74,7 @@ const members = [
     </p>
   </div>
   <section id="mission">
-    <h3>Our mission</h3>
+    <h2>Our mission</h2>
     <div>
       <p>
         We build on many years of research in water and energy resources, data
@@ -90,14 +90,14 @@ const members = [
       </p>
       <p>
         A better understanding of these impacts helps shape evacuations, reduces
-        the potential for life loss before, during, and after a disaster, and
+        the potential for loss of life before, during, and after a disaster, and
         lets agencies direct recovery resources to the people affected by
         community-wide outages.
       </p>
     </div>
   </section>
   <section id="members">
-    <h3>Our team</h3>
+    <h2>Our team</h2>
     <ul>
       {leads.map((person) => (
         <li class="lead">
@@ -125,7 +125,7 @@ const members = [
     </ul>
   </section>
   <section id="funding">
-    <h3>Funding</h3>
+    <h2>Funding</h2>
     <p>
       AidEM is housed at the University of Cincinnati Research Institute. We are
       supported by Google.org and the National Science Foundation’s Convergence
@@ -139,28 +139,28 @@ const members = [
   @reference "../styles/global.css";
 
   #blockquote {
-    @apply grid-area-full bg-[#E6EBF0] dot-grid [--dot-grid-color:#C4C8CC] grid grid-cols-subgrid gap-y-8 py-9 md:py-18;
+    @apply grid-area-full bg-panel dot-grid [--dot-grid-color:#C4C8CC] grid grid-cols-subgrid gap-y-8 py-9 md:py-18;
 
     p {
-      @apply grid-area-text text-xl md:text-[2.125rem];
+      @apply grid-area-text text-xl md:text-title;
     }
   }
 
   section {
     @apply grid-area-text grid grid-cols-1 gap-10 md:grid-cols-2 py-20;
 
-    h3 {
+    h2 {
       grid-area: initial;
     }
 
     p {
-      @apply text-lg opacity-65;
+      @apply text-lg text-muted;
     }
   }
 
   #members,
   #funding {
-    @apply border-t border-[#E6EBF0];
+    @apply border-t border-panel;
   }
 
   #mission div {
@@ -177,14 +177,10 @@ const members = [
 
   /* Other members: two columns under a rule, lighter than the leads */
   ul.others {
-    @apply md:col-start-2 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 border-t border-black/15 pt-[58px] mt-11;
+    @apply md:col-start-2 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 border-t border-panel pt-[58px] mt-11;
 
     li {
-      @apply opacity-80 text-[1.0625rem] leading-[1.4];
-    }
-
-    li span {
-      @apply text-base;
+      @apply text-muted text-base leading-[1.4];
     }
   }
 
@@ -196,7 +192,7 @@ const members = [
     }
 
     span {
-      @apply block opacity-65;
+      @apply block text-base text-muted;
     }
 
     &.lead {
@@ -205,6 +201,6 @@ const members = [
   }
 
   .portrait {
-    @apply size-20 shrink-0 object-cover bg-[#E6EBF0];
+    @apply size-20 shrink-0 object-cover bg-panel;
   }
 </style>

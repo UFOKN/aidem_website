@@ -80,6 +80,7 @@
 </script>
 
 <svg
+  aria-hidden="true"
   width="100%"
   height="100%"
   viewBox="0 0 880 925"
@@ -200,7 +201,7 @@
   .phase-5 #spokes path {
     stroke-dasharray: 1000;
     stroke-dashoffset: 1000;
-    stroke: #5691ff;
+    stroke: var(--color-graphic);
     animation: draw-line 3s linear forwards;
   }
 
@@ -215,9 +216,6 @@
     animation: 1.5s ease-in-out infinite forwards draw-line-fade;
     mix-blend-mode: color-dodge;
 
-    &:nth-child(0) {
-      animation-delay: 2s;
-    }
     &:nth-child(1) {
       animation-delay: 3s;
     }
@@ -227,7 +225,7 @@
   }
 
   .phase-5 #cascades path {
-    stroke: #ff8000;
+    stroke: var(--color-accent);
   }
 
   #haloes circle {
@@ -252,7 +250,7 @@
 
   .hubs rect {
     transform: scale(0);
-    fill: #5691ff;
+    fill: var(--color-graphic);
     transition: all 0.5s ease-in-out;
     transform-box: fill-box;
     transform-origin: center;
@@ -319,16 +317,6 @@
     }
   }
 
-  @keyframes scan {
-    0% {
-      transform: translateY(-30px);
-    }
-
-    to {
-      transform: translateY(1000px);
-    }
-  }
-
   @keyframes dash {
     to {
       stroke-dashoffset: 1000;
@@ -353,15 +341,6 @@
     }
   }
 
-  @keyframes fade {
-    from {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-    }
-  }
-
   @keyframes pulse {
     0% {
       transform: scale(1);
@@ -370,6 +349,17 @@
     100% {
       transform: scale(50);
       opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #cascades path,
+    #haloes circle {
+      animation: none !important;
+    }
+
+    #cascades path {
+      stroke-dashoffset: 0;
     }
   }
 </style>
