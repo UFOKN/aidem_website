@@ -139,10 +139,10 @@ const members = [
   @reference "../styles/global.css";
 
   #blockquote {
-    @apply grid-area-full bg-panel dot-grid [--dot-grid-color:#C4C8CC] grid grid-cols-subgrid gap-y-8 py-9 md:py-18;
+    @apply grid-area-full bg-panel dot-grid [--dot-grid-color:#CBD2D7] grid grid-cols-subgrid gap-y-8 py-9 md:py-18;
 
     p {
-      @apply grid-area-text text-xl md:text-title;
+      @apply grid-area-text text-lg md:text-title md:leading-[1.4];
     }
   }
 
@@ -154,7 +154,7 @@ const members = [
     }
 
     p {
-      @apply text-lg text-muted;
+      @apply text-preset-lead text-muted;
     }
   }
 
@@ -182,6 +182,10 @@ const members = [
     li {
       @apply text-muted text-base leading-[1.4];
     }
+
+    strong {
+      @apply text-black;
+    }
   }
 
   li {
@@ -196,7 +200,7 @@ const members = [
     }
 
     &.lead {
-      @apply flex items-center gap-5;
+      @apply flex items-start md:items-center gap-5;
     }
   }
 

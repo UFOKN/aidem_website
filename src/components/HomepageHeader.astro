@@ -11,11 +11,11 @@ const { title, text } = Astro.props;
 
 const wideMap = await getImage({
   src: bgImage,
-  widths: [2340, 4680],
+  widths: [2779, 5558],
   format: "webp",
   quality: "high",
 });
-// The slice of the wide map that phones can see: from 56% to 84% of its width
+// The slice of the wide map that phones can see: its pixels 2813 to 4123
 const phoneMap = await getImage({
   src: bgImagePhone,
   widths: [480, 720, 960, 1310],
@@ -84,7 +84,7 @@ const mapElements = [
             srcset={phoneMap.srcSet.attribute}
             sizes="calc(131vw - 52px)"
           />
-          <source srcset={wideMap.srcSet.attribute} sizes="2340px" />
+          <source srcset={wideMap.srcSet.attribute} sizes="2779px" />
           <img
             src={wideMap.src}
             alt="A map of an urban area with flooding near a river. From a power station in the flood zone arrows are pointing to a cell tower, a water treatment facility and a hospital, indicating cascading disruptions caused by flooding even where the water doesn't reach."
@@ -142,7 +142,7 @@ const mapElements = [
   }
 
   #background-image {
-    @apply w-[468%] h-[240%] ml-[-276%] mt-[-92%] absolute;
+    @apply w-[555.8%] h-[240%] ml-[-295.2%] mt-[-92%] absolute;
 
     img {
       @apply w-full h-full;
@@ -150,7 +150,7 @@ const mapElements = [
   }
 
   /* Same map position, with the box narrowed to the cropped slice:
-     width 468% x 0.28, left edge -276% + 468% x 0.56 */
+     each wide-map pixel is 0.1% of the box */
   @media (width < 540px) {
     #background-image {
       @apply w-[131.04%] ml-[-13.92%];

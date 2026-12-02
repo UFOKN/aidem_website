@@ -1,6 +1,6 @@
 ---
 import Logo from "./Logo.astro";
-import { PROTOTYPE_URL, TAGLINE, url } from "../site";
+import { TAGLINE, url } from "../site";
 ---
 
 <footer>
@@ -9,28 +9,19 @@ import { PROTOTYPE_URL, TAGLINE, url } from "../site";
       <Logo class="h-12! [--mark:white]" />
       <span class="text-[#D6E3FF]">{TAGLINE}</span>
     </div>
-    <div id="nav">
-      <dl>
-        <dt>AidEM</dt>
-        <dd>
-          <a href={PROTOTYPE_URL} target="_blank">
-            Explore AidEM
-          </a>
-        </dd>
-        <dd>
-          <a href={url("/contact")}>Schedule a demo</a>
-        </dd>
-      </dl>
-      <dl>
-        <dt>About</dt>
-        <dd>
+    <nav id="nav" aria-label="Footer">
+      <ul>
+        <li>
+          <a href={url("/")}>Home</a>
+        </li>
+        <li>
           <a href={url("/about")}>About</a>
-        </dd>
-        <dd>
+        </li>
+        <li>
           <a href={url("/contact")}>Contact</a>
-        </dd>
-      </dl>
-    </div>
+        </li>
+      </ul>
+    </nav>
   </div>
   <p class="grid-area-text text-[#D6E3FF] text-sm py-4 border-t-1 border-[#4b7fe0]">
     © 2026 AidEM. All rights reserved.
@@ -44,20 +35,12 @@ import { PROTOTYPE_URL, TAGLINE, url } from "../site";
       background-color: var(--color-brand);
     }
 
-    #nav {
-      @apply grid grid-cols-1 md:grid-cols-3 gap-10 lg:flex lg:gap-20;
+    #nav ul {
+      @apply flex flex-wrap gap-x-10 gap-y-2;
     }
 
-    dl {
-      @apply flex flex-col gap-2;
-    }
-
-    dt {
-      @apply text-[#D6E3FF] text-sm uppercase tracking-wider;
-    }
-
-    dd a {
-      @apply py-2 h-auto;
+    #nav a {
+      @apply inline-block py-2;
     }
   </style>
 </footer>

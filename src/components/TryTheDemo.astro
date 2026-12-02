@@ -1,6 +1,6 @@
 ---
 import CallToAction from "./CallToAction.astro";
-import CtaImage from "../assets/content-images/flood-risk-cta.png";
+import CtaImage from "../assets/content-images/flood-risk-cta.webp";
 import { PROTOTYPE_URL } from "../site";
 
 const { prevSibling = "#header", nextSibling = "#delivers" } = Astro.props;
@@ -14,5 +14,5 @@ const { prevSibling = "#header", nextSibling = "#delivers" } = Astro.props;
   prevSibling={prevSibling}
   nextSibling={nextSibling}
   image={CtaImage}
-  imageAlt="Screenshots of the AidEM Flood Tool: a risk overview counting the people, buildings and facilities affected, a map of flooded areas and lost services, and the impacts that follow when a power plant floods."
+  imageAlt="Screenshots of the AidEM Flood Tool: estimated life loss and impacts, a flood map, and the failures that follow when a facility loses power."
 />

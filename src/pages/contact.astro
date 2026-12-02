@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/ContactForm.astro";
+import { ObfuscatedEmail } from "astro-obfuscate/components";
 ---
 
 <Layout
@@ -17,10 +18,12 @@ import ContactForm from "../components/ContactForm.astro";
       </p>
       <dl>
         <dt>Email</dt>
-        <dd>[AidEM email address]</dd>
+        <dd>
+          <ObfuscatedEmail email="contact@aid-em.org" />
+        </dd>
       </dl>
     </div>
-    <div class="pt-10 md:pt-4 max-md:bg-panel max-md:dot-grid max-md:[--dot-grid-color:#C4C8CC] max-md:-mb-20 max-md:!pb-20">
+    <div class="pt-10 md:pt-4 max-md:bg-panel max-md:dot-grid max-md:[--dot-grid-color:#CBD2D7] max-md:-mb-20 max-md:!pb-20">
       <h2 class="md:hidden">Send us a message</h2>
       <ContactForm />
     </div>
@@ -31,7 +34,7 @@ import ContactForm from "../components/ContactForm.astro";
   @reference "../styles/global.css";
 
   section {
-    @apply grid-area-full md:grid-area-text mt-15 py-20 md:grid md:grid-cols-2 md:gap-10;
+    @apply grid-area-full md:grid-area-text md:mt-15 py-20 md:grid md:grid-cols-2 md:gap-10;
   }
 
   div {

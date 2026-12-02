@@ -33,7 +33,7 @@ Astro, Tailwind CSS 4 and Svelte 5 change quickly, so check current docs before 
 - Tailwind CSS 4 has no config file. Theme tokens, utilities and shared styles are in `src/styles/global.css`.
 - Component `<style>` blocks start with `@reference "../styles/global.css";`.
 - Every page wraps its content in `Layout` and passes `title` and `description`, which also fill the social sharing tags and structured data. See the props in `Layout.astro`.
-- Font sizes come from the theme: `text-sm` (14px), `text-base` (17), `text-lg` (20), `text-xl` (24), `text-title` (34), `text-2xl` (45) and `text-3xl` (65). Don't write one-off sizes.
+- Font sizes come from the theme: `text-xs` (12px, credits), `text-sm` (14px), `text-base` (17), `text-lg` (20), `text-xl` (24), `text-title` (34), `text-2xl` (45) and `text-3xl` (65). Don't write one-off sizes. Introductory paragraphs use `text-preset-lead`; phone-only changes to the scale are in `global.css`.
 - Shared colors are theme tokens: `brand`, `graphic`, `panel`, `muted` (secondary text), `accent` and `surface-dark`. Use them instead of hex values or text opacity.
 - Each page has one `h1`; headings below it don't skip levels.
 - Buttons and button-style links use `Button.astro` (the `.btn` class in Svelte).

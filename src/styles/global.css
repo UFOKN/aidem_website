@@ -2,6 +2,7 @@
 @import "@fontsource-variable/hanken-grotesk";
 
 @theme {
+  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1.0625rem;
   --text-lg: 1.25rem;
@@ -20,10 +21,18 @@
 @theme static {
   --color-brand: #245cc5;
   --color-graphic: #5691ff;
-  --color-panel: #e6ebf0;
-  --color-muted: rgb(0 0 0 / 70%);
+  --color-panel: #e5ecf0;
+  --color-muted: rgb(0 0 0 / 63%);
   --color-accent: #d37000;
   --color-surface-dark: #151719;
+}
+
+/* Phones: tighter leading, and a smaller section heading */
+@media (width < 48rem) {
+  :root {
+    --text-lg--line-height: 1.4;
+    --text-title: 1.875rem;
+  }
 }
 
 @utility grid-area-full {
@@ -42,12 +51,17 @@
   @apply text-xl leading-[130%];
 }
 
+/* Introductory paragraphs: a size smaller on phones */
+@utility text-preset-lead {
+  @apply text-base leading-[1.4] md:text-lg;
+}
+
 @utility dot-grid {
   @apply bg-[radial-gradient(var(--dot-grid-color)_1px,transparent_1px)] [background-size:16px_16px];
 }
 
 body {
-  @apply text-base;
+  @apply text-base bg-white;
 }
 
 h1 {
@@ -55,7 +69,7 @@ h1 {
 }
 
 h2 {
-  @apply grid-area-text text-title md:text-2xl text-black tracking-[-0.02em];
+  @apply grid-area-text text-title max-md:leading-[1.2] md:text-2xl text-black tracking-[-0.02em];
 }
 
 a {
