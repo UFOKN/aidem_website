@@ -78,7 +78,6 @@ const {
   // This script follows its own wrapper in the markup
   const el = document.currentScript.previousElementSibling;
   const cta = el.querySelector(".cta");
-  // Creates the overlay effect with the previous and next siblings
   function updateMargin() {
     const prevElem = document.querySelector(prevSibling);
     const nextElem = document.querySelector(nextSibling);
@@ -86,7 +85,6 @@ const {
     const exceedingMax = Math.max(ctaOffset - maxOverlap, 0);
     el.style.marginTop = `${exceedingMax}px`;
     el.style.marginBottom = `${exceedingMax * -1}px`;
-    // Not necessary to extend the previous element if it is an image
     if (prevElem.tagName !== "IMG") {
       // Keep the section's own bottom padding and add the overlap to it
       prevElem.dataset.basePadding ??= getComputedStyle(prevElem).paddingBottom;

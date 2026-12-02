@@ -17,7 +17,6 @@
   --ease-in-out: cubic-bezier(0.83, 0, 0.17, 1);
 }
 
-/* static: some are only read through var() */
 @theme static {
   --color-brand: #245cc5;
   --color-graphic: #5691ff;
@@ -27,7 +26,6 @@
   --color-surface-dark: #151719;
 }
 
-/* Phones: tighter leading, and a smaller section heading */
 @media (width < 48rem) {
   :root {
     --text-lg--line-height: 1.4;
@@ -51,7 +49,6 @@
   @apply text-xl leading-[130%];
 }
 
-/* Introductory paragraphs: a size smaller on phones */
 @utility text-preset-lead {
   @apply text-base leading-[1.4] md:text-lg;
 }

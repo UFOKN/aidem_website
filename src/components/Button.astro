@@ -2,7 +2,6 @@
 import { url } from "../site";
 import ArrowIcon from "../assets/icons/arrow.svg";
 
-// Renders a link when `href` is set, otherwise a submit button
 const { href, label, variant = "light" } = Astro.props;
 const isExternal = href && !href.startsWith("/");
 const Tag = href ? "a" : "button";
