@@ -12,23 +12,23 @@ Site built with [Astro](https://astro.build). Relevant folders for content updat
 │   └── pages              <- Individual pages
 ```
 
-## 🧞 Commands
+## Commands
 
-All commands are run from the root of the project, from a terminal:
+All commands are run from the root of the project
 
-| Command             | Action                                                     |
-| :------------------ | :--------------------------------------------------------- |
-| `./script/update`   | Installs dependencies                                      |
-| `./script/server`   | Starts local dev server at `localhost:4321/aidem_website/` |
-| `./script/build`    | Build production site to `./dist/`                         |
-| `./script/preview`  | Preview your build locally, before deploying               |
-| `npm run astro ...` | Run CLI commands like `astro add`, `astro check`           |
+| Command             | Action                                           |
+| :------------------ | :----------------------------------------------- |
+| `./script/update`   | Installs dependencies                            |
+| `./script/server`   | Starts local dev server at `localhost:4321`      |
+| `./script/build`    | Build production site to `./dist/`               |
+| `./script/preview`  | Preview your build locally, before deploying     |
+| `npm run astro ...` | Run CLI commands like `astro add`, `astro check` |
 
 ## Deployment
 
-The site is hosted on GitHub Pages at https://ufokn.github.io/aidem_website/. Every push to `main` builds and deploys it through `.github/workflows/deploy.yml`. In the repository settings, Pages must use "GitHub Actions" as its source.
+The site is hosted on Netlify at https://aid-em.org. Every push to `main` builds and deploys it; build settings are in `netlify.toml`.
 
-Because the site lives under `/aidem_website`, the dev server runs at http://localhost:4321/aidem_website/.
+The contact form uses [Netlify Forms](https://docs.netlify.com/manage/forms/setup/). Submissions show up under the site's Forms tab in Netlify, and email notifications are set there too.
 
 ## Typography
 

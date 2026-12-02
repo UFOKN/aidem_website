@@ -6,14 +6,14 @@ AidEM is a research project building AI agents that predict how flood damage cas
 
 Requires Node 22.12 or newer. Use the scripts in `script/` instead of calling `npm`, `npx` or `astro` directly; each one installs dependencies first.
 
-| Command                 | What it does                                                                   |
-| :---------------------- | :----------------------------------------------------------------------------- |
-| `script/update`         | Install dependencies                                                           |
-| `script/server`         | Dev server at http://localhost:4321/aidem_website/ (also on the local network) |
-| `script/build`          | Production build to `dist/`                                                    |
-| `script/preview`        | Serve the production build locally                                             |
-| `script/lint`           | Type-check `.astro`, `.svelte` and `.ts` files                                 |
-| `script/format [paths]` | Format with Prettier                                                           |
+| Command                 | What it does                                                     |
+| :---------------------- | :--------------------------------------------------------------- |
+| `script/update`         | Install dependencies                                             |
+| `script/server`         | Dev server at http://localhost:4321/ (also on the local network) |
+| `script/build`          | Production build to `dist/`                                      |
+| `script/preview`        | Serve the production build locally                               |
+| `script/lint`           | Type-check `.astro`, `.svelte` and `.ts` files                   |
+| `script/format [paths]` | Format with Prettier                                             |
 
 ## Checking your work
 
@@ -40,13 +40,13 @@ Astro, Tailwind CSS 4 and Svelte 5 change quickly, so check current docs before 
 - Respect `prefers-reduced-motion` in new animations.
 - Page layout uses named grid areas: `grid-area-full`, `grid-area-main` and `grid-area-text`.
 - Images go in `src/assets` and are rendered with `Picture` or `Image` from `astro:assets`. Use `public/` only for files that need a fixed URL.
-- The site is served under a base path (`base` in `astro.config.mjs`). Write internal links as `url("/about")` with `url` from `src/site.ts`. Redirect targets need the base too.
+- Write internal links as `url("/about")` with `url` from `src/site.ts`, so a `base` path can be added later without touching every link.
 - Comment only what the code doesn't make obvious. Don't mention design frames or put links in comments.
 
 ## Repository
 
-Don't commit local agent or editor settings. `.claude/` was removed and is listed in `.gitignore`.
+Don't commit local agent or editor settings.
 
 ## Deployment
 
-Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The contact form relies on Netlify Forms and doesn't submit on GitHub Pages.
+The site is hosted on Netlify at https://aid-em.org. Every push to `main` deploys; build settings are in `netlify.toml`. The contact form uses Netlify Forms, which detects it from the `data-netlify` attribute in the built HTML.
