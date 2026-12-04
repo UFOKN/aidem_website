@@ -7,8 +7,14 @@ import LilitPortrait from "../assets/content-images/team/lilit-yeghiazarian.jpg"
 import EricPortrait from "../assets/content-images/team/eric-welch.jpg";
 import IlyaPortrait from "../assets/content-images/team/ilya-zaslavsky.jpg";
 import JordanPortrait from "../assets/content-images/team/jordan-mcmaster.jpg";
+import SusiePortrait from "../assets/content-images/team/susie-byrd.jpg";
+import AdamPortrait from "../assets/content-images/team/adam-shepherd.jpg";
+import KaiPortrait from "../assets/content-images/team/kai-lin.jpg";
+import JohnnyPortrait from "../assets/content-images/team/johnny-lei.jpg";
+import PhilippPortrait from "../assets/content-images/team/philipp-schmitt.jpg";
+import SadeghPortrait from "../assets/content-images/team/sadegh-riasi.jpg";
 
-const leads = [
+const team = [
   {
     name: "Lilit Yeghiazarian",
     role: "Project Lead, University of Cincinnati",
@@ -29,31 +35,35 @@ const leads = [
     role: "Economist and Consequences Specialist, U.S. Army Corps of Engineers",
     portrait: JordanPortrait,
   },
-];
-const members = [
   {
     name: "Susie Byrd",
     role: "Economics and Life Risk National Technical Specialist, U.S. Army Corps of Engineers",
+    portrait: SusiePortrait,
   },
   {
     name: "Adam Shepherd",
     role: "Project Manager, Knowledge Engineer, Harbor Light Technologies",
+    portrait: AdamPortrait,
   },
   {
     name: "Kai Lin",
     role: "Developer, San Diego Supercomputer Center, University of California San Diego",
+    portrait: KaiPortrait,
   },
   {
     name: "Johnny Lei",
     role: "Developer, San Diego Supercomputer Center, University of California San Diego",
+    portrait: JohnnyPortrait,
   },
   {
     name: "Philipp Schmitt",
     role: "UI/UX Designer",
+    portrait: PhilippPortrait,
   },
   {
     name: "Sadegh Riasi",
     role: "Project Support, University of Cincinnati",
+    portrait: SadeghPortrait,
   },
 ];
 ---
@@ -61,7 +71,7 @@ const members = [
 <Layout
   title="About"
   pageType="AboutPage"
-  members={[...leads, ...members]}
+  members={team}
   description="We're a multidisciplinary team of engineers, computer scientists, economists, consequence specialists and emergency management experts bringing decades of experience to AI-supported disaster mitigation."
 >
   <PageHeader title="About" />
@@ -98,8 +108,8 @@ const members = [
   <section id="members">
     <h2>Our team</h2>
     <ul>
-      {leads.map((person) => (
-        <li class="lead">
+      {team.map((person) => (
+        <li>
           <Image
             src={person.portrait}
             alt=""
@@ -111,14 +121,6 @@ const members = [
             <strong>{person.name}</strong>
             <span>{person.role}</span>
           </div>
-        </li>
-      ))}
-    </ul>
-    <ul class="others">
-      {members.map((person) => (
-        <li>
-          <strong>{person.name}</strong>
-          <span>{person.role}</span>
         </li>
       ))}
     </ul>
@@ -174,20 +176,8 @@ const members = [
     @apply flex flex-col gap-6;
   }
 
-  ul.others {
-    @apply md:col-start-2 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 border-t border-panel pt-[58px] mt-11;
-
-    li {
-      @apply text-muted text-base leading-[1.4];
-    }
-
-    strong {
-      @apply text-black;
-    }
-  }
-
   li {
-    @apply text-lg;
+    @apply text-lg flex items-start md:items-center gap-5;
 
     strong {
       @apply font-[600];
@@ -195,10 +185,6 @@ const members = [
 
     span {
       @apply block text-base text-muted;
-    }
-
-    &.lead {
-      @apply flex items-start md:items-center gap-5;
     }
   }
 
